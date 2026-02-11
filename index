@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Happy Valentine's Day 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(to bottom right, #ffccd5, #ffe6f0);
+  color: #b30059;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 60px 15px;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+button {
+  padding: 12px 22px;
+  font-size: 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.next-btn {
+  background-color: #ff4d88;
+  color: white;
+}
+
+#yes {
+  background-color: #ff66a3;
+  color: white;
+}
+
+#no {
+  background-color: #cccccc;
+  position: relative;
+}
+
+img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 8px;
+}
+
+.photo-box {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* FLOATING HEARTS */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+  z-index: 9999;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Happy Valentine’s Day My Love 💖</h1>
+  <p>This little surprise is just for you...</p>
+  <button class="next-btn" onclick="nextPage(2)">Click Here ❤️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>Will You Be My Valentine? 💘</h1>
+  <button id="yes" onclick="nextPage(3)">Yes 💖</button>
+  <button id="no" onmouseover="moveButton()">No 😢</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>You Said YES!!! 💕🥰</h1>
+
+  <!-- Typing Text -->
+  <p id="loveText" style="max-width:600px; margin:auto;"></p>
+
+  <!-- Photos -->
+  <div class="photo-box">
+    <img src="https://i.postimg.cc/Hkj9H6HS/photo1.jpg">
+    <img src="https://i.postimg.cc/yNc9Y55K/photo2.jpg">
+    <img src="https://i.postimg.cc/15dN0shB/photo3.jpg">
+  </div>
+</div>
+
+<script>
+/* PAGE SWITCH */
+function nextPage(pageNumber) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + pageNumber).classList.add('active');
+
+  if(pageNumber == 3) startTyping();
+}
+
+/* MOVE NO BUTTON */
+function moveButton() {
+  const button = document.getElementById("no");
+  button.style.position = "absolute";
+  button.style.left = Math.random() * window.innerWidth + "px";
+  button.style.top = Math.random() * window.innerHeight + "px";
+}
+
+/* TYPING EFFECT */
+const text = `From the moment you walked into my life, everything just felt different in the most beautiful way 💖 
+You didn’t just become my boyfriend, you became my safe place, my comfort, my favorite notification, and the person I want to tell everything to 🥺💕 
+I love the way you make ordinary days feel special, the way your voice calms me down, and the way your presence alone makes me feel protected and understood 🫶 
+Being with you feels easy and warm, like home 🏡 
+I don’t just love you for the big things, but for the little ones too—the way you laugh, the way you care, the way you try, and the way you love me so gently 😘 
+You make me feel chosen, and that is something I will never take for granted 💞 
+If I had to do life all over again, I would still choose you every single time 💍 
+Thank you for being my happiness, my heart, and my favorite person 💓 
+I’m so lucky you’re mine. I LOVEEEEEE YOUUUUU BANGARAMM 🤍🤍🤍 
+Happy Valentine’s Day, my heart 💘`;
+
+let i = 0;
+function startTyping() {
+  const element = document.getElementById("loveText");
+  element.innerHTML = "";
+  i = 0;
+  typeWriter();
+}
+
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("loveText").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 30);
+  }
+}
+
+/* FLOATING HEARTS */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
